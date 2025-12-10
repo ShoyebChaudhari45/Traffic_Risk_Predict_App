@@ -1,180 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp"
-    android:background="#F5F5F5">
+    android:background="@color/md_theme_light_background"
+    android:padding="20dp">
 
     <LinearLayout
-        android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
+        <!-- TITLE -->
         <TextView
-            android:text="Accident Risk Prediction Input"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="#000"
-            android:layout_marginBottom="20dp"
+            android:id="@+id/tvTitle"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:text="Accident Risk Predictor"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/md_theme_light_primary"
+            android:layout_marginBottom="10dp" />
 
-        <!-- ===== Weather ===== -->
+        <!-- SUBTITLE -->
         <TextView
-            android:text="Weather"
+            android:id="@+id/tvSubTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Enter the driving and environmental conditions"
+            android:textSize="15sp"
+            android:textColor="@color/md_theme_light_onSurfaceVariant"
+            android:layout_marginBottom="20dp" />
+
+        <!-- CARD -->
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textStyle="bold"
-            android:paddingTop="10dp"/>
+            android:layout_marginBottom="20dp"
+            app:cardElevation="8dp"
+            app:cardCornerRadius="20dp"
+            android:backgroundTint="@color/md_theme_light_surface">
 
-        <Spinner
-            android:id="@+id/spWeather"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
 
-        <!-- ===== Road Type ===== -->
-        <TextView
-            android:text="Road Type"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textStyle="bold"
-            android:paddingTop="10dp"/>
+                <!-- WEATHER -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Weather Condition"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/md_theme_light_onSurface"
+                    android:layout_marginBottom="8dp" />
 
-        <Spinner
-            android:id="@+id/spRoadType"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+                <Spinner
+                    android:id="@+id/spWeather"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp" />
 
-        <!-- ===== Time of Day ===== -->
-        <TextView
-            android:text="Time of Day"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textStyle="bold"
-            android:paddingTop="10dp"/>
+                <!-- ROAD TYPE -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Road Type"
+                    android:layout_marginTop="16dp"
+                    android:textStyle="bold"
+                    android:textColor="@color/md_theme_light_onSurface"
+                     />
 
-        <Spinner
-            android:id="@+id/spTimeOfDay"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+                <Spinner
+                    android:id="@+id/spRoadType"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp" />
 
+                <!-- TIME OF DAY -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Time of Day"
+                    android:layout_marginTop="16dp"
+                    android:textStyle="bold"
+                    android:textColor="@color/md_theme_light_onSurface"
+                     />
 
-        <!-- ===== Numerical Fields ===== -->
+                <Spinner
+                    android:id="@+id/spTimeOfDay"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp" />
 
-        <EditText
-            android:id="@+id/etTrafficDensity"
-            android:hint="Traffic Density (0-3)"
-            android:inputType="number"
-            android:layout_marginTop="10dp"
-            android:padding="10dp"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"/>
+                <!-- NUMERICAL INPUTS -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:hint="Traffic Density (0-3)"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
 
-        <EditText
-            android:id="@+id/etSpeedLimit"
-            android:hint="Speed Limit (30-120)"
-            android:inputType="number"
-            android:padding="10dp"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"/>
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etTrafficDensity"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:inputType="number" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-        <EditText
-            android:id="@+id/etNumVehicles"
-            android:hint="Number of Vehicles (1-10)"
-            android:inputType="number"
-            android:padding="10dp"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"/>
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:hint="Speed Limit (km/h)"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
 
-        <EditText
-            android:id="@+id/etDriverAlcohol"
-            android:hint="Driver Alcohol (0=No, 1=Yes)"
-            android:inputType="number"
-            android:padding="10dp"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"/>
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etSpeedLimit"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:inputType="number" />
+                </com.google.android.material.textfield.TextInputLayout>
 
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:hint="Number of Vehicles"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
 
-        <!-- ===== More Spinners ===== -->
-        <TextView
-            android:text="Accident Severity"
-            android:textStyle="bold"
-            android:paddingTop="10dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etNumVehicles"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:inputType="number" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-        <Spinner
-            android:id="@+id/spAccidentSeverity"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:hint="Driver Alcohol (0=No, 1=Yes)"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
 
-        <TextView
-            android:text="Road Condition"
-            android:textStyle="bold"
-            android:paddingTop="10dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etDriverAlcohol"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:inputType="number" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-        <Spinner
-            android:id="@+id/spRoadCondition"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+                <!-- ACCIDENT SEVERITY -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Accident Severity"
+                    android:layout_marginTop="16dp"
+                    android:textStyle="bold"
+                    android:textColor="@color/md_theme_light_onSurface" />
 
-        <TextView
-            android:text="Vehicle Type"
-            android:textStyle="bold"
-            android:paddingTop="10dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+                <Spinner
+                    android:id="@+id/spAccidentSeverity"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp" />
 
-        <Spinner
-            android:id="@+id/spVehicleType"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+                <!-- ROAD CONDITION -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Road Condition"
+                    android:layout_marginTop="16dp"
+                    android:textStyle="bold"
+                    android:textColor="@color/md_theme_light_onSurface" />
 
+                <Spinner
+                    android:id="@+id/spRoadCondition"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp" />
 
-        <!-- ===== Driver Info ===== -->
+                <!-- VEHICLE TYPE -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Vehicle Type"
+                    android:layout_marginTop="16dp"
+                    android:textStyle="bold"
+                    android:textColor="@color/md_theme_light_onSurface" />
 
-        <EditText
-            android:id="@+id/etDriverAge"
-            android:hint="Driver Age (18-75)"
-            android:inputType="number"
-            android:padding="10dp"
-            android:layout_marginTop="10dp"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"/>
+                <Spinner
+                    android:id="@+id/spVehicleType"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp" />
 
-        <EditText
-            android:id="@+id/etDriverExperience"
-            android:hint="Driver Experience (0-60 years)"
-            android:inputType="number"
-            android:padding="10dp"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"/>
+                <!-- DRIVER AGE -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:hint="Driver Age"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
 
-        <TextView
-            android:text="Road Light Condition"
-            android:textStyle="bold"
-            android:paddingTop="10dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etDriverAge"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:inputType="number" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-        <Spinner
-            android:id="@+id/spLightCondition"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+                <!-- DRIVER EXPERIENCE -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:hint="Driver Experience (Years)"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
 
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etDriverExperience"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:inputType="number" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- BUTTON -->
-        <Button
-            android:id="@+id/btnPredict"
-            android:text="Predict Risk"
-            android:textSize="16sp"
-            android:layout_marginTop="20dp"
-            android:padding="15dp"
-            android:backgroundTint="#1976D2"
-            android:textColor="#FFF"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+                <!-- ROAD LIGHT CONDITION -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Road Light Condition"
+                    android:layout_marginTop="16dp"
+                    android:textStyle="bold"
+                    android:textColor="@color/md_theme_light_onSurface" />
+
+                <Spinner
+                    android:id="@+id/spLightCondition"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp" />
+
+                <!-- BUTTON -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPredict"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="28dp"
+                    android:text="Predict Risk"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:backgroundTint="@color/md_theme_light_primary"
+                    android:textColor="@color/md_theme_light_onPrimary" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
 
     </LinearLayout>
+
 </ScrollView>

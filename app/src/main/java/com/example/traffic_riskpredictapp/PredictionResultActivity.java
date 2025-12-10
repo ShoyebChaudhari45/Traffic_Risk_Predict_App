@@ -9,8 +9,7 @@ import android.widget.Button;
 public class PredictionResultActivity extends AppCompatActivity {
 
     Button btnMap, btnRisk;
-
-    String source, destination, jsonData;  // from previous screen
+    String source, destination, jsonData;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -20,17 +19,18 @@ public class PredictionResultActivity extends AppCompatActivity {
         btnMap = findViewById(R.id.btnMap);
         btnRisk = findViewById(R.id.btnRisk);
 
-        // Get data from previous screen
         source = getIntent().getStringExtra("source");
         destination = getIntent().getStringExtra("destination");
-        jsonData = getIntent().getStringExtra("inputData");  // full ML dataset in JSON
+        jsonData = getIntent().getStringExtra("inputData");
 
-        // Default fragment
-        loadFragment(new MapFragment(source, destination));
+        // Default = MapFragment
+        loadFragment(MapFragment.newInstance(source, destination));
 
-        btnMap.setOnClickListener(v -> loadFragment(new MapFragment(source, destination)));
+        btnMap.setOnClickListener(v ->
+                loadFragment(MapFragment.newInstance(source, destination)));
 
-        btnRisk.setOnClickListener(v -> loadFragment(new RiskFragment(jsonData)));
+        btnRisk.setOnClickListener(v ->
+                loadFragment(RiskFragment.newInstance(jsonData)));
     }
 
     private void loadFragment(Fragment fragment) {

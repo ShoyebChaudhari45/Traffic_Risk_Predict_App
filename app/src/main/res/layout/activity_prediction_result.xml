@@ -1,34 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="@color/md_theme_light_background"
+    android:padding="16dp">
 
-    <!-- Top tabs -->
-    <LinearLayout
+    <!-- Top Tab Buttons (Segmented Control) -->
+    <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:orientation="horizontal"
-        android:weightSum="2">
+        android:layout_height="56dp"
+        app:cardCornerRadius="14dp"
+        app:cardElevation="0dp"
+        android:backgroundTint="@color/md_theme_light_surface"
+        android:padding="6dp">
 
-        <Button
-            android:id="@+id/btnMap"
-            android:text="Map"
-            android:layout_weight="1"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:weightSum="2">
 
-        <Button
-            android:id="@+id/btnRisk"
-            android:text="Risk Result"
-            android:layout_weight="1"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"/>
-    </LinearLayout>
+            <!-- MAP BUTTON -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMap"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="Map"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:backgroundTint="@color/md_theme_light_primary"
+                android:textColor="@color/md_theme_light_onPrimary"
+                app:cornerRadius="12dp"/>
 
-    <!-- Fragment container -->
+            <!-- RISK BUTTON -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRisk"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="Risk Result"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:backgroundTint="@color/md_theme_light_onSurfaceVariant"
+                android:textColor="@color/md_theme_light_onSurfaceVariant"
+                app:cornerRadius="12dp"
+                android:layout_marginStart="8dp"/>
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Fragment Container -->
     <FrameLayout
         android:id="@+id/fragmentContainer"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="0dp"
+        android:layout_marginTop="14dp"
+        android:layout_weight="1"
+        android:background="@color/md_theme_light_surface"
+        android:elevation="2dp"
+        android:padding="8dp"
+        android:clipToPadding="false"
+        android:clipChildren="false" />
 
 </LinearLayout>

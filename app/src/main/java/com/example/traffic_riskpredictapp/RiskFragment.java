@@ -13,29 +13,37 @@ import com.example.traffic_riskpredictapp.ApiClient;
 import com.example.traffic_riskpredictapp.ApiService;
 import com.example.traffic_riskpredictapp.PredictionRequest;
 import com.example.traffic_riskpredictapp.PredictionResponse;
+import com.google.android.material.chip.Chip;
 
 import org.json.JSONObject;
 
 import retrofit2.Call;
 import retrofit2.Callback;
-import retrofit2.Response;
+import retrofit2.Response;public class RiskFragment extends Fragment {
 
-public class RiskFragment extends Fragment {
-
+    Chip chipRiskStatus;
     String jsonData;
     TextView txtRisk, txtProb;
     Button btnFetch;
 
-    public RiskFragment(String json) {
-        this.jsonData = json;
+    public static RiskFragment newInstance(String json) {
+        RiskFragment fragment = new RiskFragment();
+        Bundle b = new Bundle();
+        b.putString("json", json);
+        fragment.setArguments(b);
+        return fragment;
     }
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+
         View view = inflater.inflate(R.layout.fragment_risk, container, false);
+
+        jsonData = getArguments().getString("json");
 
         txtRisk = view.findViewById(R.id.txtRisk);
         txtProb = view.findViewById(R.id.txtProbability);
+        chipRiskStatus = view.findViewById(R.id.chipRiskStatus);   // ✅ FIXED
         btnFetch = view.findViewById(R.id.btnFetchPrediction);
 
         btnFetch.setOnClickListener(v -> parseJsonAndSend());
@@ -85,6 +93,14 @@ public class RiskFragment extends Fragment {
                     txtRisk.setText("Risk Level: " + res.risk);
                     txtProb.setText("Confidence: " + res.confidence + "%");
 
+                    if (res.risk.equals("HIGH")) {
+                        chipRiskStatus.setText("HIGH RISK");
+                        chipRiskStatus.setChipBackgroundColorResource(android.R.color.holo_red_dark);
+                    } else {
+                        chipRiskStatus.setText("LOW RISK");
+                        chipRiskStatus.setChipBackgroundColorResource(android.R.color.holo_green_dark);
+                    }
+
                 } else {
                     txtRisk.setText("Invalid response from server");
                 }
@@ -96,5 +112,4 @@ public class RiskFragment extends Fragment {
             }
         });
     }
-
 }
