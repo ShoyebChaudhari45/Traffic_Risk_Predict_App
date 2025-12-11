@@ -18,12 +18,26 @@
         <item name="android:textSize">16sp</item>
     </style>
 
-    <!-- Card Style -->
+    <!-- Generic Card Style -->
     <style name="Widget.TrafficRisk.Card" parent="Widget.Material3.CardView.Elevated">
         <item name="cardElevation">8dp</item>
         <item name="cardCornerRadius">22dp</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
     </style>
+
+    <!-- Bottom Rounded Shape for Header Card -->
+    <style name="Shape.BottomRounded" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">0dp</item>
+        <item name="cornerSizeTopRight">0dp</item>
+        <item name="cornerSizeBottomLeft">32dp</item>
+        <item name="cornerSizeBottomRight">32dp</item>
+    </style>
+    <style name="Widget.TrafficRisk.FilledButton" parent="Widget.Material3.Button">
+    <item name="backgroundTint">@color/md_theme_light_primary</item>
+    <item name="android:textColor">@color/md_theme_light_onPrimary</item>
+</style>
+
 
 </resources>

@@ -1,30 +1,31 @@
 package com.example.traffic_riskpredictapp;
 
 import android.os.Bundle;
-import androidx.annotation.NonNull;
-import androidx.fragment.app.Fragment;
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.*;
+import android.widget.TextView;
+import android.widget.Toast;
 
-import com.example.traffic_riskpredictapp.ApiClient;
-import com.example.traffic_riskpredictapp.ApiService;
-import com.example.traffic_riskpredictapp.PredictionRequest;
-import com.example.traffic_riskpredictapp.PredictionResponse;
-import com.google.android.material.chip.Chip;
+import androidx.annotation.NonNull;
+import androidx.fragment.app.Fragment;
+
+import com.google.android.material.button.MaterialButton;
 
 import org.json.JSONObject;
 
 import retrofit2.Call;
 import retrofit2.Callback;
-import retrofit2.Response;public class RiskFragment extends Fragment {
+import retrofit2.Response;
 
-    Chip chipRiskStatus;
-    String jsonData;
-    TextView txtRisk, txtProb;
-    Button btnFetch;
+public class RiskFragment extends Fragment {
+
+    private MaterialButton btnCalculateRisk;
+    private View loadingOverlay, cardRiskInfo;
+    private TextView tvRiskLevelValue, tvConfidence;
+
+    private String jsonData;
+    private boolean isAnalyzing = false;
 
     public static RiskFragment newInstance(String json) {
         RiskFragment fragment = new RiskFragment();
@@ -35,26 +36,47 @@ import retrofit2.Response;public class RiskFragment extends Fragment {
     }
 
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-
+    public View onCreateView(
+            @NonNull LayoutInflater inflater,
+            ViewGroup container,
+            Bundle savedInstanceState
+    ) {
         View view = inflater.inflate(R.layout.fragment_risk, container, false);
 
-        jsonData = getArguments().getString("json");
+        if (getArguments() != null) {
+            jsonData = getArguments().getString("json");
+        }
 
-        txtRisk = view.findViewById(R.id.txtRisk);
-        txtProb = view.findViewById(R.id.txtProbability);
-        chipRiskStatus = view.findViewById(R.id.chipRiskStatus);   // ✅ FIXED
-        btnFetch = view.findViewById(R.id.btnFetchPrediction);
-
-        btnFetch.setOnClickListener(v -> parseJsonAndSend());
+        initViews(view);
+        setupListeners();
 
         return view;
     }
 
-    private void parseJsonAndSend() {
-        try {
-            JSONObject json = new JSONObject(jsonData);
+    private void initViews(View view) {
+        btnCalculateRisk = view.findViewById(R.id.btnCalculateRisk);
+        loadingOverlay = view.findViewById(R.id.loadingOverlay);
+        cardRiskInfo = view.findViewById(R.id.cardRiskInfo);
 
+        tvRiskLevelValue = view.findViewById(R.id.tvRiskLevelValue);
+        tvConfidence = view.findViewById(R.id.tvConfidence);
+
+        cardRiskInfo.setVisibility(View.GONE);
+    }
+
+    private void setupListeners() {
+        btnCalculateRisk.setOnClickListener(v -> {
+            if (!isAnalyzing) {
+                callApi();
+            }
+        });
+    }
+
+    private void callApi() {
+        try {
+            showLoading(true);
+
+            JSONObject json = new JSONObject(jsonData);
             PredictionRequest req = new PredictionRequest();
 
             req.Weather = json.getString("Weather");
@@ -63,7 +85,8 @@ import retrofit2.Response;public class RiskFragment extends Fragment {
             req.Traffic_Density = (float) json.getDouble("Traffic_Density");
             req.Speed_Limit = (float) json.getDouble("Speed_Limit");
             req.Number_of_Vehicles = (float) json.getDouble("Number_of_Vehicles");
-            req.Driver_Alcohol = (float) json.getDouble("Driver_Alcohol");
+            req.Driver_Alcohol = json.getString("Driver_Alcohol").equals("1") ? 1f : 0f;
+
             req.Accident_Severity = json.getString("Accident_Severity");
             req.Road_Condition = json.getString("Road_Condition");
             req.Vehicle_Type = json.getString("Vehicle_Type");
@@ -71,45 +94,85 @@ import retrofit2.Response;public class RiskFragment extends Fragment {
             req.Driver_Experience = (float) json.getDouble("Driver_Experience");
             req.Road_Light_Condition = json.getString("Road_Light_Condition");
 
-            sendToBackend(req);
+            sendApi(req);
 
         } catch (Exception e) {
-            txtRisk.setText("Error parsing data!");
+            showToast("Invalid input");
+            showLoading(false);
         }
     }
 
-    private void sendToBackend(PredictionRequest req) {
+    private void sendApi(PredictionRequest req) {
 
         ApiService api = ApiClient.getClient().create(ApiService.class);
 
         api.getPrediction(req).enqueue(new Callback<PredictionResponse>() {
             @Override
-            public void onResponse(Call<PredictionResponse> call, Response<PredictionResponse> response) {
+            public void onResponse(Call<PredictionResponse> call,
+                                   Response<PredictionResponse> response) {
 
-                if (response.isSuccessful() && response.body() != null) {
+                showLoading(false);
 
-                    PredictionResponse res = response.body();
-
-                    txtRisk.setText("Risk Level: " + res.risk);
-                    txtProb.setText("Confidence: " + res.confidence + "%");
-
-                    if (res.risk.equals("HIGH")) {
-                        chipRiskStatus.setText("HIGH RISK");
-                        chipRiskStatus.setChipBackgroundColorResource(android.R.color.holo_red_dark);
-                    } else {
-                        chipRiskStatus.setText("LOW RISK");
-                        chipRiskStatus.setChipBackgroundColorResource(android.R.color.holo_green_dark);
-                    }
-
-                } else {
-                    txtRisk.setText("Invalid response from server");
+                if (!response.isSuccessful() || response.body() == null) {
+                    showToast("Server error (" + response.code() + ")");
+                    return;
                 }
+
+                PredictionResponse res = response.body();
+
+                // SHOW CARD
+                cardRiskInfo.setVisibility(View.VISIBLE);
+
+                tvConfidence.setText("Risk of Accident : " + res.confidence + "%");
+
+                applyRiskBadge(res.risk);
             }
 
             @Override
             public void onFailure(Call<PredictionResponse> call, Throwable t) {
-                txtRisk.setText("API Error: " + t.getMessage());
+                showLoading(false);
+
+                showToast("Network issue! Retrying...");
+
+                // Auto retry after 1 second
+                btnCalculateRisk.postDelayed(() -> sendApi(req), 1000);
             }
         });
+    }
+
+    private void applyRiskBadge(String risk) {
+        if (risk == null) return;
+
+        switch (risk.toLowerCase()) {
+            case "low":
+                tvRiskLevelValue.setBackgroundResource(R.drawable.bg_low_risk);
+                tvRiskLevelValue.setText("Low Risk");
+                break;
+
+            case "medium":
+                tvRiskLevelValue.setBackgroundResource(R.drawable.bg_medium_risk);
+                tvRiskLevelValue.setText("Medium Risk");
+                break;
+
+            case "high":
+                tvRiskLevelValue.setBackgroundResource(R.drawable.bg_high_risk);
+                tvRiskLevelValue.setText("High Risk");
+                break;
+
+            default:
+                tvRiskLevelValue.setBackgroundResource(R.drawable.bg_medium_risk);
+                tvRiskLevelValue.setText("Unknown");
+        }
+    }
+
+    private void showLoading(boolean show) {
+        isAnalyzing = show;
+        loadingOverlay.setVisibility(show ? View.VISIBLE : View.GONE);
+        btnCalculateRisk.setEnabled(!show);
+    }
+
+    private void showToast(String msg) {
+        if (getContext() != null)
+            Toast.makeText(getContext(), msg, Toast.LENGTH_SHORT).show();
     }
 }

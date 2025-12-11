@@ -1,69 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:background="@color/md_theme_light_background"
-    android:padding="16dp">
+    android:fitsSystemWindows="true">
 
-    <!-- Top Tab Buttons (Segmented Control) -->
-    <com.google.android.material.card.MaterialCardView
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        app:cardCornerRadius="14dp"
-        app:cardElevation="0dp"
-        android:backgroundTint="@color/md_theme_light_surface"
-        android:padding="6dp">
+    <!-- App Bar -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/md_theme_light_background"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
-        <LinearLayout
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="horizontal"
-            android:weightSum="2">
-
-            <!-- MAP BUTTON -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnMap"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:text="Map"
-                android:textStyle="bold"
-                android:textSize="15sp"
-                android:backgroundTint="@color/md_theme_light_primary"
-                android:textColor="@color/md_theme_light_onPrimary"
-                app:cornerRadius="12dp"/>
-
-            <!-- RISK BUTTON -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnRisk"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:text="Risk Result"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                android:backgroundTint="@color/md_theme_light_onSurfaceVariant"
-                android:textColor="@color/md_theme_light_onSurfaceVariant"
-                app:cornerRadius="12dp"
-                android:layout_marginStart="8dp"/>
-
-        </LinearLayout>
-
-    </com.google.android.material.card.MaterialCardView>
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/md_theme_light_background"
+            app:title="Route Analysis"
+            app:titleTextColor="@color/md_theme_light_primary"/>
+    </com.google.android.material.appbar.AppBarLayout>
 
     <!-- Fragment Container -->
     <FrameLayout
         android:id="@+id/fragmentContainer"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="14dp"
-        android:layout_weight="1"
-        android:background="@color/md_theme_light_surface"
-        android:elevation="2dp"
-        android:padding="8dp"
-        android:clipToPadding="false"
-        android:clipChildren="false" />
+        app:layout_constraintTop_toBottomOf="@id/appBarLayout"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
 
-</LinearLayout>
+    <!-- Bottom Navigation -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigation"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:menu="@menu/bottom_navigation_menu"
+        app:labelVisibilityMode="labeled"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
