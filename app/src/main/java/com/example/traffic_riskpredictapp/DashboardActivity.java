@@ -73,11 +73,7 @@ public class DashboardActivity extends AppCompatActivity {
 
         int id = item.getItemId();
 
-        if (id == R.id.action_settings) {
-            Toast.makeText(this, "Settings Clicked", Toast.LENGTH_SHORT).show();
-            return true;
-
-        } else if (id == R.id.action_logout) {
+     if (id == R.id.action_logout) {
             logoutUser();
             return true;
 
