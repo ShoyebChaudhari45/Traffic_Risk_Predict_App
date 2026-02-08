@@ -73,25 +73,7 @@ Map Integration	Google Maps SDK
 Session Handling	SharedPreferences
 Geocoding	Android Geocoder API
 📂 Project Structure
-app/
- ├── java/com.example.traffic_riskpredictapp/
- │     ├── LoginActivity.java
- │     ├── RegisterActivity.java
- │     ├── DashboardActivity.java
- │     ├── PredictionInputActivity.java
- │     ├── RiskFragment.java
- │     ├── MapFragment.java
- │     ├── ApiClient.java
- │     ├── ApiService.java
- │     ├── DBHelper.java
- │     ├── PredictionRequest.java
- │     ├── PredictionResponse.java
- │
- └── res/
-       ├── layout/
-       ├── drawable/
-       ├── menu/
-       ├── values/
+
 
 🚀 How It Works
 1️⃣ User logs in
